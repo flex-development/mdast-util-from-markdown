@@ -2008,7 +2008,7 @@ __metadata:
     growl: "npm:1.10.5"
     happy-dom: "npm:21.0.4"
     hast-util-from-html: "npm:2.1.0"
-    hast-util-to-html: "npm:9.0.6"
+    hast-util-to-html: "npm:9.0.7"
     husky: "npm:9.1.7"
     is-ci: "npm:4.1.0"
     mdast-util-from-markdown: "npm:2.1.0"
@@ -6944,9 +6944,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"hast-util-to-html@npm:9.0.6":
-  version: 9.0.6
-  resolution: "hast-util-to-html@npm:9.0.6"
+"hast-util-to-html@npm:9.0.7":
+  version: 9.0.7
+  resolution: "hast-util-to-html@npm:9.0.7"
   dependencies:
     "@types/hast": "npm:^3.0.0"
     "@types/unist": "npm:^3.0.0"
@@ -6959,7 +6959,7 @@ __metadata:
     space-separated-tokens: "npm:^2.0.0"
     stringify-entities: "npm:^4.0.0"
     zwitch: "npm:^2.0.4"
-  checksum: 10/2004c7a890f69c5c3a0b12a185a4767bdaef7d282f140be77225ccfd2ca08382dc93a5c2a5d7519a1aa18079f3e8818cabcec25d6202c52ece4df53de1283583
+  checksum: 10/3b201535fb6972522326578ee50de506a252738a8070a43f7690905604a030019c886132c9aee761c83cd5eb9266c5515589ae19e080fba9f3c60cdeaeaa0c79
   languageName: node
   linkType: hard
 
