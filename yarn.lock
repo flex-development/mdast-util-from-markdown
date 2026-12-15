@@ -1930,33 +1930,34 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@flex-development/mark-compiler@npm:1.0.0-alpha.11":
-  version: 1.0.0-alpha.11
-  resolution: "@flex-development/mark-compiler@npm:1.0.0-alpha.11"
+"@flex-development/mark-compiler@npm:1.0.0-alpha.14":
+  version: 1.0.0-alpha.14
+  resolution: "@flex-development/mark-compiler@npm:1.0.0-alpha.14"
   dependencies:
-    "@flex-development/mark": "npm:1.0.0-alpha.13"
-    "@flex-development/mark-util-symbol": "npm:1.0.0-alpha.13"
+    "@flex-development/mark": "npm:1.0.0-alpha.16"
+    "@flex-development/mark-util-symbol": "npm:1.0.0-alpha.16"
     "@flex-development/unist-util-builder": "npm:2.0.0"
     "@flex-development/unist-util-stringify-position": "npm:1.0.1"
     devlop: "npm:1.1.0"
-  checksum: 10/c36b8b115576e7071979b1161e0c1157b1cfcef6ead0e89d82eb15b1f539a02d44d21d31f32eac0e3cd2d24579167d85e9e21c1a6cf9cb3c235ff677d2d2be05
+  checksum: 10/a76b95f72e56eb5fce332c13f7060eb97ffc0d49cd32acbbc2b839d032467cc89f12497fa63b5563be3d771a64eb8c38926d7c829dc919a6ca7c55a3b3803606
   languageName: node
   linkType: hard
 
-"@flex-development/mark-util-symbol@npm:1.0.0-alpha.13":
-  version: 1.0.0-alpha.13
-  resolution: "@flex-development/mark-util-symbol@npm:1.0.0-alpha.13"
-  checksum: 10/344db6bfee324a0d70e51c7c835591277aa46dd043c775c4bc1d443aac7d51c67e86e94e8e6470b917e1d628f4fbd74bde738db2eb2261496c9b9e0ee42c54db
+"@flex-development/mark-util-symbol@npm:1.0.0-alpha.16":
+  version: 1.0.0-alpha.16
+  resolution: "@flex-development/mark-util-symbol@npm:1.0.0-alpha.16"
+  checksum: 10/cd56993be353e3f53319f9f1438552ee58eb76439e71bdd2efdc26938d41659200b192a181b40f9bfa235ab6d43252b73085599528e395dea6b9ad90bd6f4532
   languageName: node
   linkType: hard
 
-"@flex-development/mark@npm:1.0.0-alpha.13":
-  version: 1.0.0-alpha.13
-  resolution: "@flex-development/mark@npm:1.0.0-alpha.13"
+"@flex-development/mark@npm:1.0.0-alpha.16":
+  version: 1.0.0-alpha.16
+  resolution: "@flex-development/mark@npm:1.0.0-alpha.16"
   dependencies:
     "@flex-development/unist-util-types": "npm:1.6.1"
+    "@types/debug": "npm:4.1.13"
     "@types/unist": "npm:3.0.3"
-  checksum: 10/e77a1039d16354e122f3f35b02216794c22b1a035c45ea1ceca16dc574f8006feff95e7ecb50c1791161c8273db1250eda78673155db73f1a860a277e85ef71c
+  checksum: 10/5f71dd8b811b723b91079de91d36f3345750816a36988fa233c0481f12539a6e1852a8edfd6312787251c24807c5100bc18e3bcf5d314986266928167f8b2a10
   languageName: node
   linkType: hard
 
@@ -1974,8 +1975,8 @@ __metadata:
     "@flex-development/export-regex": "npm:2.0.0"
     "@flex-development/grease": "npm:3.0.0-alpha.9"
     "@flex-development/import-regex": "npm:3.0.0"
-    "@flex-development/mark": "npm:1.0.0-alpha.13"
-    "@flex-development/mark-compiler": "npm:1.0.0-alpha.11"
+    "@flex-development/mark": "npm:1.0.0-alpha.16"
+    "@flex-development/mark-compiler": "npm:1.0.0-alpha.14"
     "@flex-development/pathe": "npm:4.0.2"
     "@flex-development/remark-preset": "npm:1.0.0"
     "@flex-development/tutils": "npm:6.0.0-alpha.25"
