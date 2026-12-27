@@ -17,8 +17,6 @@
 # - https://github.com/flex-development/ghr-url-action
 # - https://github.com/flex-development/npm-url-action
 # - https://github.com/hmarr/debug-action
-# - https://github.com/kaisugi/action-regex-match
-# - https://regex101.com/r/3gxjZI
 
 ---
 name: publish
@@ -36,6 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       command: ${{ steps.command.outputs.result }}
+      dist-tag: ${{ steps.metadata.outputs.group8 || 'latest' }}
       package: ${{ steps.package.outputs.result }}
       version: ${{ steps.version.outputs.manifest }}
     steps:
@@ -48,15 +47,22 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ github.ref }}
-      - id: package
-        name: Get package name
-        uses: flex-development/jq-action@1.0.0
+      - id: message
+        name: Get release message
+        run: printf 'result=%s\n' "$(git log -1 --format=%s)" >>$GITHUB_OUTPUT
+      - id: metadata
+        name: Extract release metadata
+        uses: kaisugi/action-regex-match@v1.0.2
         with:
-          data: package.json
-          filter: .name
+          flags: u
+          regex: ${{ vars.RELEASE_MERGED_REGEX }}
+          text: ${{ steps.message.outputs.result }}
       - id: version
         name: Get release version
         uses: flex-development/manver-action@1.1.0
+      - id: validate-version
+        name: Validate release version
+        run: test "${{ steps.version.outputs.manifest }}" = "${{ steps.metadata.outputs.group2 }}"
       - id: artifact
         name: Get release artifact download url
         uses: flex-development/gh-release-url-action@2.1.0
@@ -69,10 +75,16 @@ jobs:
         uses: flex-development/dist-tag-action@1.1.2
         with:
           target: ${{ steps.version.outputs.manifest }}
+      - id: package
+        name: Get package name
+        uses: flex-development/jq-action@1.0.0
+        with:
+          data: package.json
+          filter: .name
       - id: command
         name: Get publish command
         run: |
-          echo "result=npm publish --provenance ${{ steps.artifact.outputs.artifact }} ${{ steps.dist.outputs.flag }}" >>$GITHUB_OUTPUT
+          echo "result=npm publish --provenance ${{ steps.dist.outputs.flag }} ${{ steps.artifact.outputs.artifact }} --allow-remote=all" >>$GITHUB_OUTPUT
   gpr:
     needs: preflight
     permissions:
@@ -108,17 +120,16 @@ jobs:
       - id: publish
         name: Publish package
         run: ${{ needs.preflight.outputs.command }}
-      - id: latest
-        name: Set latest version
+      - id: dist-tag
+        name: Set additional distribution tag
         run: |
           release=${{ needs.preflight.outputs.package }}@${{ needs.preflight.outputs.version }}
-          npm dist-tag add $release latest
+          npm dist-tag add $release ${{ needs.preflight.outputs.dist-tag }}
   npm:
     needs: preflight
     permissions:
       contents: read
       id-token: write
-      packages: write
     runs-on: ubuntu-latest
     environment:
       name: npm
@@ -151,8 +162,8 @@ jobs:
       - id: publish
         name: Publish package
         run: ${{ needs.preflight.outputs.command }}
-      - id: latest
-        name: Set latest version
+      - id: dist-tag
+        name: Set additional distribution tag
         run: |
           release=${{ needs.preflight.outputs.package }}@${{ needs.preflight.outputs.version }}
-          npm dist-tag add $release latest
+          npm dist-tag add $release ${{ needs.preflight.outputs.dist-tag }}

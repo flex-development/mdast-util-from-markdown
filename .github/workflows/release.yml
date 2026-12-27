@@ -60,13 +60,15 @@ jobs:
       - id: fail-metadata
         if: steps.metadata.outputs.match == ''
         name: Fail on invalid release merge message
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+          REGEX: ${{ vars.RELEASE_MERGED_REGEX }}
         run: |
-          err='**Invalid release merge message**
-          ```sh
-          ${{ github.event.head_commit.message }}
-          ```
-          Message must match [`${{ vars.RELEASE_MERGED_REGEX }}`](https://regex101.com/r/wu576x)'
-          echo "$err" >>$GITHUB_STEP_SUMMARY
+          echo '**Invalid release merge message**' >>$GITHUB_STEP_SUMMARY
+          echo '```sh' >>$GITHUB_STEP_SUMMARY
+          printf '%s\n' "$MESSAGE" >>$GITHUB_STEP_SUMMARY
+          echo '```' >>$GITHUB_STEP_SUMMARY
+          printf 'Message must match [`%s`](https://regex101.com/r/wu576x)\n' "$REGEX" >>$GITHUB_STEP_SUMMARY
           exit 1
       - id: checkout
         name: Checkout ${{ github.ref_name }}
@@ -76,6 +78,9 @@ jobs:
       - id: version
         name: Get release version
         uses: flex-development/manver-action@1.1.0
+      - id: validate-version
+        name: Validate release version
+        run: test "${{ steps.version.outputs.manifest }}" = "${{ steps.metadata.outputs.group2 }}"
       - id: environment
         name: Get release url
         uses: flex-development/gh-release-url-action@2.1.0
@@ -134,10 +139,7 @@ jobs:
         run: yq '.build="${{ github.sha }}"' -i package.json
       - id: pack
         name: Pack project
-        run: |
-          mv CHANGELOG.md _CHANGELOG.md
-          yarn pack --out %s-%v.tgz
-          mv _CHANGELOG.md CHANGELOG.md
+        run: yarn pack --out %s-%v.tgz
       - id: notes
         name: Generate release notes
         env:
