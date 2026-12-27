@@ -61,10 +61,12 @@ jobs:
       - id: diff-tree
         name: Validate diff tree
         run: |
-          if ! git diff --quiet HEAD^ HEAD; then
+          paths=(. ':(exclude,glob).yarn/versions/*.yml')
+
+          if ! git diff --quiet --no-renames HEAD^ HEAD -- "${paths[@]}"; then
             echo '**Invalid diff tree**' >>$GITHUB_STEP_SUMMARY
             echo '```sh' >>$GITHUB_STEP_SUMMARY
-            git diff --name-only HEAD^ HEAD >>$GITHUB_STEP_SUMMARY
+            git diff --name-only --no-renames HEAD^ HEAD -- "${paths[@]}" >>$GITHUB_STEP_SUMMARY
             echo '```' >>$GITHUB_STEP_SUMMARY
             exit 1
           fi
