@@ -3,10 +3,11 @@
  * @module mdast-util-from-markdown/fromMarkdown
  */
 
+import type * as parse from '@flex-development/mark/parse'
 import type { Options } from '@flex-development/mdast-util-from-markdown'
 import type { Root } from 'mdast'
 import * as micromark from 'micromark'
-import type { Encoding, Value } from 'micromark-util-types'
+import type * as mut from 'micromark-util-types'
 import compiler from './compiler.mts'
 
 export default fromMarkdown
@@ -14,66 +15,76 @@ export default fromMarkdown
 /**
  * Turn markdown into a syntax tree.
  *
- * @see {@linkcode Encoding}
  * @see {@linkcode Options}
  * @see {@linkcode Root}
- * @see {@linkcode Value}
+ * @see {@linkcode parse.Encoding}
+ * @see {@linkcode parse.FileLike}
+ * @see {@linkcode parse.Value}
+ *
+ * @template {Root} T
+ *  mdast
  *
  * @this {void}
  *
- * @param {Value | null | undefined} value
+ * @param {parse.FileLike | parse.Value | null | undefined} value
  *  The markdown to parse
- * @param {Encoding | null | undefined} [encoding]
- *  The character encoding to use when `value` is an {@linkcode Uint8Array}
+ * @param {parse.Encoding | null | undefined} [encoding]
+ *  The character encoding to use when `value`, or its contents,
+ *  is an {@linkcode Uint8Array}
  * @param {Options | null | undefined} [options]
  *  The configuration options
- * @return {Root}
+ * @return {T}
  *  mdast
  */
-function fromMarkdown(
+function fromMarkdown<T extends Root>(
   this: void,
-  value: Value | null | undefined,
-  encoding?: Encoding | null | undefined,
+  value: parse.FileLike | parse.Value | null | undefined,
+  encoding?: parse.Encoding | null | undefined,
   options?: Options | null | undefined
-): Root
+): T
 
 /**
  * Turn markdown into a syntax tree.
  *
  * @see {@linkcode Options}
  * @see {@linkcode Root}
- * @see {@linkcode Value}
+ * @see {@linkcode parse.FileLike}
+ * @see {@linkcode parse.Value}
+ *
+ * @template {Root} T
+ *  mdast
  *
  * @this {void}
  *
- * @param {Value | null | undefined} value
+ * @param {parse.FileLike | parse.Value | null | undefined} value
  *  The markdown to parse
  * @param {Options | null | undefined} [options]
  *  The configuration options
- * @return {Root}
+ * @return {T}
  *  mdast
  */
-function fromMarkdown(
+function fromMarkdown<T extends Root>(
   this: void,
-  value: Value | null | undefined,
+  value: parse.FileLike | parse.Value | null | undefined,
   options?: Options | null | undefined
-): Root
+): T
 
 /**
  * Turn markdown into a syntax tree.
  *
- * @see {@linkcode Encoding}
  * @see {@linkcode Options}
  * @see {@linkcode Root}
- * @see {@linkcode Value}
+ * @see {@linkcode parse.Encoding}
+ * @see {@linkcode parse.FileLike}
+ * @see {@linkcode parse.Value}
  *
  * @this {void}
  *
- * @param {Value | null | undefined} value
+ * @param {parse.FileLike | parse.Value | null | undefined} value
  *  The markdown to parse
- * @param {Encoding | Options | null | undefined} [encoding]
- *  The character encoding to use when `value` is an {@linkcode Uint8Array},
- *  or configuration options
+ * @param {Options | parse.Encoding | null | undefined} [encoding]
+ *  The character encoding to use when `value`, or its contents,
+ *  is an {@linkcode Uint8Array}, or configuration options
  * @param {Options | null | undefined} [options]
  *  The configuration options
  * @return {Root}
@@ -81,20 +92,64 @@ function fromMarkdown(
  */
 function fromMarkdown(
   this: void,
-  value: Value | null | undefined,
-  encoding?: Encoding | Options | null | undefined,
+  value: parse.FileLike | parse.Value | null | undefined,
+  encoding?: parse.Encoding | Options | null | undefined,
   options?: Options | null | undefined
 ): Root {
-  if (typeof encoding !== 'string') {
+  if (encoding && typeof encoding === 'object') {
     options = encoding
-    encoding = undefined
+    encoding = options.encoding
   }
 
-  return compiler(options)(
-    micromark.postprocess(
-      micromark.parse(options)
-        .document(options?.from ?? undefined)
-        .write(micromark.preprocess()(value ?? '', encoding, true))
-    )
+  if (value && typeof value === 'object' && 'value' in value) {
+    value = value.value
+  } else if (!value) {
+    value = ''
+  }
+
+  /**
+   * The list of chunks to write.
+   *
+   * @const {mut.Chunk[]} chunks
+   */
+  const chunks: mut.Chunk[] = micromark.preprocess()(
+    value,
+    encoding ?? options?.encoding,
+    true
   )
+
+  /**
+   * The parse context.
+   *
+   * @const {mut.ParseContext} parser
+   */
+  const parser: mut.ParseContext = micromark.parse(options as mut.ParseOptions)
+
+  /**
+   * Create a tokenization context.
+   *
+   * @const {mut.Create} create
+   */
+  const create: mut.Create = options?.contentType
+    ? parser[options.contentType]
+    : parser.document
+
+  /**
+   * The tokenization context.
+   *
+   * @const {mut.TokenizeContext} context
+   */
+  const context: mut.TokenizeContext = create(options?.from ?? undefined)
+
+  /**
+   * The list of `micromark` events.
+   *
+   * > 👉 **Note**: `micromark` does not support `_graphIndex`.
+   *
+   * @const {mut.Event[]} events
+   */
+  const events: mut.Event[] = context.write(chunks)
+
+  // compile micromark events.
+  return compiler(options)(micromark.postprocess(events) as parse.Event[])
 }

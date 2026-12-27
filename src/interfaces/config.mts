@@ -3,93 +3,22 @@
  * @module mdast-util-from-markdown/interfaces/Config
  */
 
-import type {
-  Extension,
-  Handle,
-  Handles,
-  Transform
-} from '@flex-development/mdast-util-from-markdown'
-import type { TokenType } from 'micromark-util-types'
+import type * as tree from '@flex-development/mark/tree'
 
 /**
  * The event compilation configuration.
  *
- * @see {@linkcode Extension}
+ * @see {@linkcode tree.Config}
  *
- * @extends {Extension}
+ * @extends {tree.Config}
  */
-interface Config extends Extension {
+interface Config extends tree.Config {
   /**
-   * The list of listeners to call after a token is {@linkcode enter}ed.
-   *
-   * @see {@linkcode Handle}
-   *
-   * @override
-   */
-  afterEnter: Handle[]
-
-  /**
-   * The list of listeners to call after a token is {@linkcode exit}ed.
-   *
-   * @see {@linkcode Handle}
-   *
-   * @override
-   */
-  afterExit: Handle[]
-
-  /**
-   * The list of listeners to call before a token is {@linkcode enter}ed.
-   *
-   * @see {@linkcode Handle}
-   *
-   * @override
-   */
-  beforeEnter: Handle[]
-
-  /**
-   * The list of listeners to call before a token is {@linkcode exit}ed.
-   *
-   * @see {@linkcode Handle}
-   *
-   * @override
-   */
-  beforeExit: Handle[]
-
-  /**
-   * The list of token types where line endings are used.
+   * The list of node types that can contain line endings.
    *
    * @override
    */
   canContainEols: string[]
-
-  /**
-   * Record, where each key is a {@linkcode TokenType}
-   * and each value is the handler to call when entering a token.
-   *
-   * @see {@linkcode Handles}
-   *
-   * @override
-   */
-  enter: Handles
-
-  /**
-   * Record, where each key is a {@linkcode TokenType}
-   * and each value is the handler to call when exiting a token.
-   *
-   * @see {@linkcode Handles}
-   *
-   * @override
-   */
-  exit: Handles
-
-  /**
-   * The list of tree transforms to apply.
-   *
-   * @see {@linkcode Transform}
-   *
-   * @override
-   */
-  transforms: Transform[]
 }
 
 export type { Config as default }

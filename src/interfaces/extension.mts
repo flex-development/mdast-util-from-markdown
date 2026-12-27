@@ -3,78 +3,26 @@
  * @module mdast-util-from-markdown/interfaces/Extension
  */
 
-import type {
-  Handle,
-  Handles,
-  Transform
-} from '@flex-development/mdast-util-from-markdown'
+import type * as tree from '@flex-development/mark/tree'
 
 /**
- * A compiler extension.
+ * An event compilation extension.
  *
- * Compiler extensions can be used to change how tokens are turned into nodes,
+ * Compilation extensions define event handlers, listeners, processing hooks,
+ * and transforms that customize compilation behavior.
+ *
+ * They can be used to change how tokens are turned into nodes,
  * as well as apply transformations to the final syntax tree.
+ *
+ * @see {@linkcode tree.Extension}
+ *
+ * @extends {tree.Extension}
  */
-interface Extension {
+interface Extension extends tree.Extension {
   /**
-   * The listener, or listeners, to call after a token is {@linkcode enter}ed.
-   *
-   * @see {@linkcode Handle}
-   * @see {@linkcode List}
+   * The list of node types that can contain line endings.
    */
-  afterEnter?: Handle | Handle[] | null | undefined
-
-  /**
-   * The listener, or listeners, to call after a token is {@linkcode exit}ed.
-   *
-   * @see {@linkcode Handle}
-   * @see {@linkcode List}
-   */
-  afterExit?: Handle | Handle[] | null | undefined
-
-  /**
-   * The listener, or listeners, to call before a token is {@linkcode enter}ed.
-   *
-   * @see {@linkcode Handle}
-   * @see {@linkcode List}
-   */
-  beforeEnter?: Handle | Handle[] | null | undefined
-
-  /**
-   * The listener, or listeners, to call before a token is {@linkcode exit}ed.
-   *
-   * @see {@linkcode Handle}
-   * @see {@linkcode List}
-   */
-  beforeExit?: Handle | Handle[] | null | undefined
-
-  /**
-   * The list of token types where line endings are used.
-   */
-  canContainEols?: string[] | undefined
-
-  /**
-   * Record, where each key is a token type
-   * and each value is the handler to call when entering a token.
-   *
-   * @see {@linkcode Handles}
-   */
-  enter?: Handles | undefined
-
-  /**
-   * Record, where each key is a token type
-   * and each value is the handler to call when exiting a token.
-   *
-   * @see {@linkcode Handles}
-   */
-  exit?: Handles | undefined
-
-  /**
-   * The list of tree transforms to apply.
-   *
-   * @see {@linkcode Transform}
-   */
-  transforms?: Transform[] | undefined
+  canContainEols?: string[] | null | undefined
 }
 
 export type { Extension as default }

@@ -6,103 +6,240 @@
 import { codecovRollupPlugin as codecov } from '@codecov/rollup-plugin'
 import { EXPORT_AGGREGATE_REGEX } from '@flex-development/export-regex'
 import { STATIC_IMPORT_REGEX } from '@flex-development/import-regex'
+import { isBareSpecifier, packageExportsResolve } from '@flex-development/mlly'
+import pathe from '@flex-development/pathe'
 import resolve from '@rollup/plugin-node-resolve'
 import { ok } from 'devlop'
 import ci from 'is-ci'
 import type {
-  InputOption,
   NormalizedOutputOptions,
   OutputBundle,
+  OutputOptions,
   Plugin,
   PluginContext,
   RollupOptions
 } from 'rollup'
 import cleanup from 'rollup-plugin-cleanup'
 import { dts as dtsBundle } from 'rollup-plugin-dts'
-import pkg from './package.json' with { type: 'json' }
+import manifest from './package.json' with { type: 'json' }
+
+export default options
 
 /**
- * The list of target files.
+ * Create a list of rollup options.
  *
- * @const {ReadonlyArray<InputOption>} files
+ * @this {void}
+ *
+ * @return {RollupOptions[]}
+ *  The list of options
  */
-const files: readonly InputOption[] = [
-  {
-    creators: 'dist/creators.mjs',
-    handles: 'dist/handles.mjs',
-    index: 'dist/index.mjs'
-  },
-  './dist/creators.d.mts',
-  './dist/handles.d.mts',
-  './dist/index.d.mts',
-  './dist/mdast.d.mts'
-]
-
-/**
- * The rollup configuration.
- *
- * @see {@linkcode RollupOptions}
- *
- * @type {RollupOptions[]}
- */
-export default files.map((input: InputOption): RollupOptions => {
+function options(this: void): RollupOptions[] {
   /**
-   * The list of external dependencies.
+   * The workspace directory URL.
    *
-   * @const {string[]} external
+   * @const {URL} url
    */
-  const external: string[] = [
-    ...Object.keys(pkg.dependencies),
-    pkg.name + '/creators',
-    pkg.name + '/handles'
-  ]
+  const url: URL = pathe.pathToFileURL(pathe.sep)
 
   /**
-   * The list of plugins.
+   * The list of target files.
    *
-   * @const {(Plugin | Plugin[])[]} plugins
+   * The first value is a record where each key is an entry file name
+   * and each value is the relative path to the target `mjs` file.\
+   * All remaining values are `dts` target files.
+   *
+   * @const {[Record<string, string>, ...string[]]} files
    */
-  const plugins: (Plugin | Plugin[])[] = []
+  const files: [mjs: Record<string, string>, ...dts: string[]] = [{}]
 
-  // bundling typescript declarations.
-  if (typeof input === 'string') {
-    // locate modules using the node resolution algorithm.
-    plugins.push(resolve({ extensions: ['.d.mts', '.mts'] }))
+  // build the dts target file list and mjs target file record.
+  for (const subpath of Object.keys(manifest.exports)) {
+    if (subpath === './package.json') continue
 
-    // bundle declaration files and fix `type` modifiers.
-    plugins.push(dts())
+    /**
+     * The resolved package export URL.
+     *
+     * @const {URL} resolved
+     */
+    const resolved: URL = packageExportsResolve(
+      url,
+      subpath,
+      manifest.exports,
+      undefined,
+      import.meta.url
+    )
 
-    return { external, input, output: { file: input, format: 'esm' }, plugins }
+    /**
+     * The relative path to the target file.
+     *
+     * @const {string} target
+     */
+    const target: string = resolved.pathname.slice(url.pathname.length)
+
+    // dts target encountered.
+    if (target.endsWith('.d.mts')) {
+      files.push(pathe.join(target))
+      continue
+    }
+
+    // mjs target encountered.
+    ok(target.endsWith('.mjs'), 'expected `mjs` target file')
+
+    // add corresponding dts entry point.
+    files.push(pathe.changeExt(target, '.d.mts'))
+
+    /**
+     * The entry file name.
+     *
+     * @var {string} entry
+     */
+    let entry: string
+
+    // remove the output directory.
+    entry = target.slice(target.indexOf(pathe.sep) + 1)
+
+    // remove the file extension.
+    entry = entry.slice(0, entry.lastIndexOf(pathe.dot))
+
+    // add target file to map.
+    files[0][entry] = target
   }
 
-  // bundling runtime code.
+  // remove empty entry file record.
+  if (!Object.keys(files[0]).length) files.shift()
 
-  // locate modules using the node resolution algorithm.
-  plugins.push(resolve())
+  // generate the list of options.
+  return files.map(input => {
+    /**
+     * The list of plugins.
+     *
+     * @const {(Plugin | Plugin[])[]} plugins
+     */
+    const plugins: (Plugin | Plugin[])[] = []
 
-  // remove extraneous comments.
-  plugins.push(cleanup({ comments: 'none' }))
+    /**
+     * The output options.
+     *
+     * @var {OutputOptions} output
+     */
+    let output: OutputOptions
 
-  // support codecov bundle analysis.
-  plugins.push(codecov({
-    bundleName: pkg.name,
-    debug: true,
-    enableBundleAnalysis: ci,
-    uploadToken: process.env['CODECOV_TOKEN']!
-  }))
+    if (typeof input === 'string') {
+      // bundle declaration files and fix `type` modifiers.
+      plugins.unshift(dts())
 
-  return {
-    external,
-    input,
-    output: {
-      chunkFileNames: 'shared/[name].mjs',
-      dir: 'dist',
-      entryFileNames: '[name].mjs',
-      format: 'esm'
-    },
-    plugins
-  }
-})
+      // locate modules using the node resolution algorithm.
+      plugins.unshift(resolve({ extensions: ['.d.mts', '.mts'] }))
+
+      // set output settings.
+      output = { file: input, format: 'esm' }
+    } else {
+      // support codecov bundle analysis.
+      plugins.unshift(codecov({
+        bundleName: manifest.name,
+        debug: true,
+        enableBundleAnalysis: ci,
+        uploadToken: process.env['CODECOV_TOKEN']!
+      }))
+
+      // remove extraneous comments.
+      plugins.unshift(cleanup({ comments: 'none' }))
+
+      // locate modules using the node resolution algorithm.
+      plugins.unshift(resolve())
+
+      // set output options.
+      output = {
+        chunkFileNames: 'shared/[name].mjs',
+        dir: 'dist',
+        entryFileNames: '[name].mjs',
+        format: 'esm'
+      }
+    }
+
+    return {
+      /**
+       * Determine if a module is external.
+       *
+       * @see https://rollupjs.org/configuration-options#external
+       *
+       * @this {void}
+       *
+       * @param {string} id
+       *  The module id to check
+       * @param {string | undefined} importer
+       *  The path to the parent module
+       * @return {boolean | null}
+       *  Whether the module at `id` is external,
+       *  or `null` to use rollup defaults
+       */
+      external(
+        this: void,
+        id: string,
+        importer: string | undefined
+      ): boolean | null {
+        // package cannot be external to itself
+        // unless importing from module augmentation file.
+        if (id === manifest.name) {
+          return !!importer?.startsWith(pathe.resolve('dist', 'typings'))
+        }
+
+        // only bare specifiers can be marked as external.
+        if (!isBareSpecifier(id)) return false
+
+        // mark production dependencies and their subpaths as external.
+        for (const dependency of Object.keys(manifest.dependencies)) {
+          if (id === dependency || id.startsWith(dependency + pathe.sep)) {
+            return true
+          }
+        }
+
+        // mark subpath exports as external.
+        if (id.startsWith(manifest.name + pathe.sep)) {
+          ok(importer, 'expected parent module path')
+
+          /**
+           * The path to the output file.
+           *
+           * @var {string} outfile
+           */
+          let outfile: string = importer.slice(url.pathname.length)
+
+          /**
+           * The imported subpath.
+           *
+           * @var {string} subpath
+           */
+          let subpath: string = id.slice(manifest.name.length + 1)
+
+          // remove output directory from outfile.
+          outfile = outfile.replace(/^dist\//, '')
+
+          // mark subpath as external if not imported by a child module.
+          if (!outfile.startsWith(subpath + pathe.sep)) return true
+
+          const { exports } = manifest
+
+          ok(exports, 'expected package `exports`')
+          ok(typeof exports === 'object', 'expected `exports` object')
+          ok(!Array.isArray(exports), 'did not expect `exports` array')
+
+          subpath = outfile
+          subpath = pathe.removeExt(subpath, pathe.extname(subpath))
+          subpath = './' + pathe.removeExt(subpath, pathe.extname(subpath))
+
+          // subpath found in package exports.
+          if (subpath in exports) return true
+        }
+
+        return false
+      },
+      input,
+      output,
+      plugins
+    }
+  })
+}
 
 /**
  * Create a plugin pack to bundle declaration files and fix `type` modifiers.

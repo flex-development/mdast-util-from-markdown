@@ -3,17 +3,11 @@
  * @module mdast-util-from-markdown/compiler
  */
 
-import { create } from '@flex-development/mark-compiler/ast'
+import createCompiler from '@flex-development/mark-compiler/tree'
+import type * as tree from '@flex-development/mark/tree'
 import type {
-  Buffer,
-  Closer,
   CompileContext,
-  CreateExtensions,
   Extension,
-  Opener
-} from '@flex-development/mark/ast'
-import type {
-  Compiler,
   Options
 } from '@flex-development/mdast-util-from-markdown'
 import {
@@ -76,27 +70,40 @@ import takeExtension from './take-extension.mts'
 export default compiler
 
 /**
- * Create an mdast compiler.
+ * Create an mdast compiler.\
+ * The compiler only understands complete buffering, not streaming.\
+ * It is intended to be used once.
  *
- * > 👉 The compiler only understands complete buffering, not streaming.
+ * The compiler can consume event streams produced by `micromark`,
+ * as well as compatible event streams produced by parsers built with `mark`.
+ *
+ * > 👉 **Note**: Native `micromark` tokenization contexts do not support
+ * > `mark`'s `SerializeOptions`.\
+ * > Event handlers intended to work with both ecosystems should use the boolean
+ * > serialization option when expanding tabs.
+ *
+ * @see {@linkcode Options}
+ * @see {@linkcode tree.Compile}
  *
  * @this {void}
  *
  * @param {Options | null | undefined} [options]
  *  The configuration options
- * @return {Compiler}
+ * @return {tree.Compile}
  *  The mdast compiler
  */
-function compiler(this: void, options?: Options | null | undefined): Compiler {
+function compiler(
+  this: void,
+  options?: Options | null | undefined
+): tree.Compile {
   /**
    * The event compilation context.
    *
    * @const {CompileContext} context
    */
-  const context: CompileContext = create({
+  const context: CompileContext = createCompiler({
     extensions,
     from: options?.from,
-    preprocess,
     serializeNode: toString,
     takeExtension
   })
@@ -104,26 +111,24 @@ function compiler(this: void, options?: Options | null | undefined): Compiler {
   return context.compile
 
   /**
-   * Create the base AST extension.
-   *
-   * @type {CreateExtensions}
+   * Create the base mdast extension.
    *
    * @this {void}
    *
-   * @param {Opener} opener
+   * @param {tree.Opener} opener
    *  Create an `enter` event handler
-   * @param {Closer} closer
+   * @param {tree.Closer} closer
    *  Create an `exit` event handler
-   * @param {Buffer} buffer
+   * @param {tree.Buffer} buffer
    *  Start capturing output into a `fragment`
    * @return {Extension}
    *  The base extension
    */
   function extension(
     this: void,
-    opener: Opener,
-    closer: Closer,
-    buffer: Buffer
+    opener: tree.Opener,
+    closer: tree.Closer,
+    buffer: tree.Buffer
   ): Extension {
     return {
       canContainEols: [
@@ -226,32 +231,31 @@ function compiler(this: void, options?: Options | null | undefined): Compiler {
         setextHeadingText: exitsetextheadingtext,
         strong: closer(),
         thematicBreak: closer()
-      }
+      },
+      preprocess
     }
   }
 
   /**
-   * Create a list of AST extensions.
-   *
-   * @type {CreateExtensions}
+   * Create a collection of mdast extensions.
    *
    * @this {void}
    *
-   * @param {Opener} opener
+   * @param {tree.Opener} opener
    *  Create an `enter` event handler
-   * @param {Closer} closer
+   * @param {tree.Closer} closer
    *  Create an `exit` event handler
-   * @param {Buffer} buffer
-   *  Start capturing output into a fragment
-   * @return {(Extension | Extension[])[]}
-   *  The list of extensions
+   * @param {tree.Buffer} buffer
+   *  Start capturing output into a `fragment`
+   * @return {tree.ExtensionList}
+   *  The collection of extensions
    */
   function extensions(
     this: void,
-    opener: Opener,
-    closer: Closer,
-    buffer: Buffer
-  ): (Extension | Extension[])[] {
+    opener: tree.Opener,
+    closer: tree.Closer,
+    buffer: tree.Buffer
+  ): tree.ExtensionList {
     const { mdastExtensions } = options ?? {}
     return [extension(opener, closer, buffer), ...(mdastExtensions ?? [])]
   }

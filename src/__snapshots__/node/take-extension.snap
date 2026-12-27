@@ -9,6 +9,8 @@ exports[`unit:takeExtension > should merge extension field into \`combined\` (0)
   "canContainEols": [],
   "enter": {},
   "exit": {},
+  "postprocess": [],
+  "preprocess": [],
   "transforms": [],
 }
 `;
@@ -25,6 +27,8 @@ exports[`unit:takeExtension > should merge extension field into \`combined\` (1)
   ],
   "enter": {},
   "exit": {},
+  "postprocess": [],
+  "preprocess": [],
   "transforms": [],
 }
 `;
@@ -38,6 +42,8 @@ exports[`unit:takeExtension > should merge extension field into \`combined\` (2)
   "canContainEols": [],
   "enter": {},
   "exit": {},
+  "postprocess": [],
+  "preprocess": [],
   "transforms": [],
 }
 `;

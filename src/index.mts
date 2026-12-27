@@ -3,7 +3,12 @@
  * @module mdast-util-from-markdown
  */
 
-import type {} from 'micromark-util-types'
+export { default as compiler } from './compiler.mts'
+export { default, default as fromMarkdown } from './from-markdown.mts'
+export type * from './interfaces/index.mts'
+export { default as preprocess } from './preprocess.mts'
+export { default as takeExtension } from './take-extension.mts'
+export type * from './types/index.mts'
 
 declare module 'micromark-util-types' {
   interface Token {
@@ -17,10 +22,3 @@ declare module 'micromark-util-types' {
     listItem: 'listItem'
   }
 }
-
-export { default as compiler } from './compiler.mts'
-export { default, default as fromMarkdown } from './from-markdown.mts'
-export type * from './interfaces/index.mts'
-export { default as preprocess } from './preprocess.mts'
-export { default as takeExtension } from './take-extension.mts'
-export type * from './types/index.mts'

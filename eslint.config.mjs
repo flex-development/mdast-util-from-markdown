@@ -5,6 +5,7 @@
  */
 
 import fldv from '@flex-development/eslint-config'
+import pathe from '@flex-development/pathe'
 
 /**
  * The eslint configuration.
@@ -16,6 +17,25 @@ const config = [
   ...fldv.configs.node,
   {
     ignores: ['__fixtures__/*.md', 'example.md', 'example.mjs']
+  },
+  {
+    files: ['**/*.+(cjs|cts|js|jsx|mjs|mts|ts|tsx)'],
+    languageOptions: {
+      parserOptions: {
+        project: false,
+        projectService: true,
+        tsconfigRootDir: pathe.cwd()
+      }
+    },
+    rules: {
+      'unicorn/escape-case': [2, 'lowercase']
+    }
+  },
+  {
+    files: ['dprint/shfmt.mts'],
+    rules: {
+      '@typescript-eslint/no-misused-promises': 0
+    }
   }
 ]
 

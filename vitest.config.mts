@@ -57,10 +57,10 @@ function config(this: void, env: ConfigEnv): ViteUserConfig {
           '**/__tests__/',
           '**/interfaces/',
           '**/types/',
-          'src/mdast.mts'
+          'src/typings/'
         ],
         ignoreClassMethods: [],
-        include: ['src/**/**/*.mts'],
+        include: ['src/**/*.mts'],
         provider: 'v8',
         reportOnFailure: !ci,
         reporter: env.mode === 'reports'
@@ -70,6 +70,7 @@ function config(this: void, env: ConfigEnv): ViteUserConfig {
         skipFull: false,
         thresholds: { 100: true, perFile: true }
       },
+      fsModuleCache: true,
       globalSetup: [],
       include: ['src/**/__tests__/*.spec.mts'],
       mockReset: true,
@@ -119,7 +120,8 @@ function config(this: void, env: ConfigEnv): ViteUserConfig {
 
         return {
           extends: true as const,
-          resolve: { conditions, preserveSymlinks: true },
+          mode: env.mode,
+          resolve: { conditions },
           ssr: { resolve: { conditions } },
           test: {
             env: { VITEST_ENVIRONMENT: environment },
@@ -194,10 +196,8 @@ function config(this: void, env: ConfigEnv): ViteUserConfig {
           ]
         }
       },
-      setupFiles: [pathe.resolve('__tests__/setup/files.mts')],
+      setupFiles: [],
       snapshotFormat: {
-        callToJSON: true,
-        min: false,
         printBasicPrototype: false,
         printFunctionName: true
       },

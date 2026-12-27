@@ -22,6 +22,8 @@ describe('unit:takeExtension', () => {
       canContainEols: [],
       enter: {},
       exit: {},
+      postprocess: [],
+      preprocess: [],
       transforms: []
     }
   })

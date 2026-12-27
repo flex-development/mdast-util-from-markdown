@@ -7,6 +7,7 @@ set -e
 # References:
 #
 # - https://git-scm.com/docs/git-commit
+# - https://jqlang.org/manual
 
 VERSION_MANIFEST=.yarn/versions/*.yml
 

@@ -3,6 +3,6 @@ import { inspect } from '@flex-development/unist-util-inspect'
 import { read } from 'to-vfile'
 
 const file = await read('example.md')
-const tree = fromMarkdown(String(file))
+const tree = fromMarkdown(file)
 
 console.log(inspect(tree))

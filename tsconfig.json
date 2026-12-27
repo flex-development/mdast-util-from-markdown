@@ -6,7 +6,7 @@
     "customConditions": ["mdast-util-from-markdown", "development"],
     "declaration": true,
     "declarationMap": true,
-    "lib": ["es2024"],
+    "lib": ["es2025"],
     "module": "esnext",
     "moduleResolution": "bundler",
     "newLine": "lf",
@@ -16,11 +16,12 @@
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "resolveJsonModule": true,
+    "rewriteRelativeImportExtensions": true,
     "sourceMap": true,
     "target": "esnext",
     "verbatimModuleSyntax": true
   },
-  "exclude": ["coverage", "dist", "node_modules"],
+  "exclude": ["coverage/", "dist/", "node_modules/"],
   "extends": "@tsconfig/strictest/tsconfig",
-  "include": ["**/**.json", "**/**.mjs", "**/**.mts", "**/**.ts"]
+  "include": ["**/**.json", "**/*.mjs", "**/*.mts", "**/.*.mjs", "**/.*.mts"]
 }

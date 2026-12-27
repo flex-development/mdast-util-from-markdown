@@ -3,8 +3,7 @@
  * @module mdast-util-from-markdown/creators
  */
 
-import type * as ast from '@flex-development/mark/ast'
-import type * as parse from '@flex-development/mark/parse'
+import type { Token } from '@flex-development/mark/parse'
 import { u } from '@flex-development/unist-util-builder'
 import type {
   Blockquote,
@@ -24,6 +23,7 @@ import type {
   Text,
   ThematicBreak
 } from 'mdast'
+import { types } from 'micromark-util-symbol'
 
 export {
   blockquote,
@@ -50,9 +50,6 @@ export {
  * Create a blockquote.
  *
  * @see {@linkcode Blockquote}
- * @see {@linkcode ast.CreateNode}
- *
- * @type {ast.CreateNode<Blockquote>}
  *
  * @this {void}
  *
@@ -66,10 +63,7 @@ function blockquote(this: void): Blockquote {
 /**
  * Create flow code.
  *
- * @see {@linkcode ast.CreateNode}
  * @see {@linkcode Code}
- *
- * @type {ast.CreateNode<Code>}
  *
  * @this {void}
  *
@@ -84,9 +78,6 @@ function code(this: void): Code {
  * Create a definition.
  *
  * @see {@linkcode Definition}
- * @see {@linkcode ast.CreateNode}
- *
- * @type {ast.CreateNode<Definition>}
  *
  * @this {void}
  *
@@ -107,9 +98,6 @@ function definition(this: void): Definition {
  * Create an emphasis.
  *
  * @see {@linkcode Emphasis}
- * @see {@linkcode ast.CreateNode}
- *
- * @type {ast.CreateNode<Emphasis>}
  *
  * @this {void}
  *
@@ -124,9 +112,6 @@ function emphasis(this: void): Emphasis {
  * Create a hard break.
  *
  * @see {@linkcode Break}
- * @see {@linkcode ast.CreateNode}
- *
- * @type {ast.CreateNode<Break>}
  *
  * @this {void}
  *
@@ -141,9 +126,6 @@ function hardBreak(this: void): Break {
  * Create a heading.
  *
  * @see {@linkcode Heading}
- * @see {@linkcode ast.CreateNode}
- *
- * @type {ast.CreateNode<Heading>}
  *
  * @this {void}
  *
@@ -162,9 +144,6 @@ function heading(this: void): Heading {
  * Create raw HTML.
  *
  * @see {@linkcode Html}
- * @see {@linkcode ast.CreateNode}
- *
- * @type {ast.CreateNode<Html>}
  *
  * @this {void}
  *
@@ -179,9 +158,6 @@ function html(this: void): Html {
  * Create an image.
  *
  * @see {@linkcode Image}
- * @see {@linkcode ast.CreateNode}
- *
- * @type {ast.CreateNode<Image>}
  *
  * @this {void}
  *
@@ -196,9 +172,6 @@ function image(this: void): Image {
  * Create code text.
  *
  * @see {@linkcode InlineCode}
- * @see {@linkcode ast.CreateNode}
- *
- * @type {ast.CreateNode<InlineCode>}
  *
  * @this {void}
  *
@@ -213,9 +186,6 @@ function inlineCode(this: void): InlineCode {
  * Create a link.
  *
  * @see {@linkcode Link}
- * @see {@linkcode ast.CreateNode}
- *
- * @type {ast.CreateNode<Link>}
  *
  * @this {void}
  *
@@ -230,22 +200,19 @@ function link(this: void): Link {
  * Create a list.
  *
  * @see {@linkcode List}
- * @see {@linkcode ast.CreateNode}
- * @see {@linkcode parse.Token}
- *
- * @type {ast.CreateNode<List>}
+ * @see {@linkcode Token}
  *
  * @this {void}
  *
- * @param {parse.Token} token
- *  The corresponding token
+ * @param {Token} token
+ *  The event token
  * @return {List}
  *  The new node
  */
-function list(this: void, token: parse.Token): List {
+function list(this: void, token: Token): List {
   return u('list', {
     children: [],
-    ordered: token.type === 'listOrdered',
+    ordered: token.type === types.listOrdered,
     position: undefined,
     spread: token._spread,
     start: null
@@ -256,19 +223,16 @@ function list(this: void, token: parse.Token): List {
  * Create a list item.
  *
  * @see {@linkcode ListItem}
- * @see {@linkcode ast.CreateNode}
- * @see {@linkcode parse.Token}
- *
- * @type {ast.CreateNode<ListItem>}
+ * @see {@linkcode Token}
  *
  * @this {void}
  *
- * @param {parse.Token} token
- *  The corresponding token
+ * @param {Token} token
+ *  The event token
  * @return {ListItem}
  *  The new node
  */
-function listItem(this: void, token: parse.Token): ListItem {
+function listItem(this: void, token: Token): ListItem {
   return u('listItem', {
     checked: null,
     children: [],
@@ -281,9 +245,6 @@ function listItem(this: void, token: parse.Token): ListItem {
  * Create a paragraph.
  *
  * @see {@linkcode Paragraph}
- * @see {@linkcode ast.CreateNode}
- *
- * @type {ast.CreateNode<Paragraph>}
  *
  * @this {void}
  *
@@ -298,9 +259,6 @@ function paragraph(this: void): Paragraph {
  * Create strong text.
  *
  * @see {@linkcode Strong}
- * @see {@linkcode ast.CreateNode}
- *
- * @type {ast.CreateNode<Strong>}
  *
  * @this {void}
  *
@@ -315,9 +273,6 @@ function strong(this: void): Strong {
  * Create text.
  *
  * @see {@linkcode Text}
- * @see {@linkcode ast.CreateNode}
- *
- * @type {ast.CreateNode<Text>}
  *
  * @this {void}
  *
@@ -332,9 +287,6 @@ function text(this: void): Text {
  * Create a thematic break.
  *
  * @see {@linkcode ThematicBreak}
- * @see {@linkcode ast.CreateNode}
- *
- * @type {ast.CreateNode<ThematicBreak>}
  *
  * @this {void}
  *

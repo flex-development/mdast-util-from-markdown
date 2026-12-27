@@ -3,9 +3,8 @@
  * @module mdast-util-from-markdown/handles
  */
 
-import type * as ast from '@flex-development/mark/ast'
-import type * as parse from '@flex-development/mark/parse'
-import type { Handle } from '@flex-development/mdast-util-from-markdown'
+import type { Token } from '@flex-development/mark/parse'
+import type { Context, Node } from '@flex-development/mark/tree'
 import { text } from '@flex-development/mdast-util-from-markdown/creators'
 import { decodeNamedCharacterReference } from 'decode-named-character-reference'
 import { ok } from 'devlop'
@@ -58,25 +57,22 @@ export {
 /**
  * Enter data.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
- * @see {@linkcode parse.Token}
+ * @see {@linkcode Context}
+ * @see {@linkcode Token}
  *
- * @type {Handle}
+ * @this {Context}
  *
- * @this {ast.Context}
- *
- * @param {parse.Token} token
- *  The corresponding token
+ * @param {Token} token
+ *  The event token
  * @return {undefined}
  */
-function enterdata(this: ast.Context, token: parse.Token): undefined {
+function enterdata(this: Context, token: Token): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok('children' in node, 'expected parent on stack')
@@ -84,19 +80,19 @@ function enterdata(this: ast.Context, token: parse.Token): undefined {
   /**
    * The list of sibling nodes.
    *
-   * @const {ast.Node[]} siblings
+   * @const {Node[]} siblings
    */
-  const siblings: ast.Node[] = node.children
+  const siblings: Node[] = node.children
 
   /**
    * The last sibling node.
    *
-   * @var {ast.Node | undefined} tail
+   * @var {Node | undefined} tail
    */
-  let tail: ast.Node | undefined = siblings.at(-1)
+  let tail: Node | undefined = siblings.at(-1)
 
   // add a new `text` node.
-  if (!tail || tail.type !== 'text') {
+  if (tail?.type !== 'text') {
     tail = text() // @ts-expect-error(2322): `end` will be patched later.
     tail.position = { end: undefined, start: point(token.start) }
     siblings.push(tail)
@@ -108,26 +104,23 @@ function enterdata(this: ast.Context, token: parse.Token): undefined {
 /**
  * Enter a list item value.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
- * @see {@linkcode parse.Token}
+ * @see {@linkcode Context}
+ * @see {@linkcode Token}
  *
- * @type {Handle}
+ * @this {Context}
  *
- * @this {ast.Context}
- *
- * @param {parse.Token} token
- *  The corresponding token
+ * @param {Token} token
+ *  The event token
  * @return {undefined}
  */
-function enterlistitemvalue(this: ast.Context, token: parse.Token): undefined {
+function enterlistitemvalue(this: Context, token: Token): undefined {
   if (this.data.expectingFirstListItemValue) {
     /**
      * The ancestor node.
      *
-     * @const {ast.Node | undefined} ancestor
+     * @const {Node | undefined} ancestor
      */
-    const ancestor: ast.Node | undefined = this.stack.at(-2)
+    const ancestor: Node | undefined = this.stack.at(-2)
 
     ok(ancestor, 'expected ancestor node on stack')
     ok(ancestor.type === 'list', 'expected list on stack')
@@ -149,59 +142,50 @@ function enterlistitemvalue(this: ast.Context, token: parse.Token): undefined {
 /**
  * Enter an ordered list.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function enterlistordered(this: ast.Context): undefined {
+function enterlistordered(this: Context): undefined {
   return void (this.data.expectingFirstListItemValue = true)
 }
 
 /**
  * Enter a reference.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function enterreference(this: ast.Context): undefined {
+function enterreference(this: Context): undefined {
   return void (this.data.referenceType = 'collapsed')
 }
 
 /**
  * Exit a `mailto:` link.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
- * @see {@linkcode parse.Token}
+ * @see {@linkcode Context}
+ * @see {@linkcode Token}
  *
- * @type {Handle}
+ * @this {Context}
  *
- * @this {ast.Context}
- *
- * @param {parse.Token} token
- *  The corresponding token
+ * @param {Token} token
+ *  The event token
  * @return {undefined}
  */
-function exitautolinkemail(this: ast.Context, token: parse.Token): undefined {
+function exitautolinkemail(this: Context, token: Token): undefined {
   exitdata.call(this, token)
 
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(node.type === 'link', 'expected link on stack')
@@ -213,28 +197,24 @@ function exitautolinkemail(this: ast.Context, token: parse.Token): undefined {
 /**
  * Exit an autolink.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
- * @see {@linkcode parse.Token}
+ * @see {@linkcode Context}
+ * @see {@linkcode Token}
  *
- * @type {Handle}
+ * @this {Context}
  *
- * @this {ast.Context}
- *
- * @param {parse.Token} token
- *  The corresponding token
+ * @param {Token} token
+ *  The event token
  * @return {undefined}
  */
-function exitautolinkprotocol(this: ast.Context,
-  token: parse.Token): undefined {
+function exitautolinkprotocol(this: Context, token: Token): undefined {
   exitdata.call(this, token)
 
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(node.type === 'link', 'expected link on stack')
@@ -246,26 +226,22 @@ function exitautolinkprotocol(this: ast.Context,
 /**
  * Exit an atx `heading`.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
- * @see {@linkcode parse.Token}
+ * @see {@linkcode Context}
+ * @see {@linkcode Token}
  *
- * @type {Handle}
+ * @this {Context}
  *
- * @this {ast.Context}
- *
- * @param {parse.Token} token
- *  The corresponding token
+ * @param {Token} token
+ *  The event token
  * @return {undefined}
  */
-function exitatxheadingsequence(this: ast.Context,
-  token: parse.Token): undefined {
+function exitatxheadingsequence(this: Context, token: Token): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(node.type === 'heading', 'expected heading on stack')
@@ -288,26 +264,22 @@ function exitatxheadingsequence(this: ast.Context,
 /**
  * Exit a character reference.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
- * @see {@linkcode parse.Token}
+ * @see {@linkcode Context}
+ * @see {@linkcode Token}
  *
- * @type {Handle}
+ * @this {Context}
  *
- * @this {ast.Context}
- *
- * @param {parse.Token} token
- *  The corresponding token
+ * @param {Token} token
+ *  The event token
  * @return {undefined}
  */
-function exitcharacterreference(this: ast.Context,
-  token: parse.Token): undefined {
+function exitcharacterreference(this: Context, token: Token): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} tail
+   * @const {Node | undefined} tail
    */
-  const tail: ast.Node | undefined = this.stack.pop()
+  const tail: Node | undefined = this.stack.pop()
 
   ok(tail, 'expected `tail`')
   ok(tail.position, 'expected `tail.position`')
@@ -319,21 +291,18 @@ function exitcharacterreference(this: ast.Context,
 /**
  * Exit a character reference marker.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
- * @see {@linkcode parse.Token}
+ * @see {@linkcode Context}
+ * @see {@linkcode Token}
  *
- * @type {Handle}
+ * @this {Context}
  *
- * @this {ast.Context}
- *
- * @param {parse.Token} token
- *  The corresponding token
+ * @param {Token} token
+ *  The event token
  * @return {undefined}
  */
 function exitcharacterreferencemarker(
-  this: ast.Context,
-  token: parse.Token
+  this: Context,
+  token: Token
 ): undefined {
   ok(
     token.type === 'characterReferenceMarkerNumeric' ||
@@ -347,21 +316,18 @@ function exitcharacterreferencemarker(
 /**
  * Exit a character reference value.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
- * @see {@linkcode parse.Token}
+ * @see {@linkcode Context}
+ * @see {@linkcode Token}
  *
- * @type {Handle}
+ * @this {Context}
  *
- * @this {ast.Context}
- *
- * @param {parse.Token} token
- *  The corresponding token
+ * @param {Token} token
+ *  The event token
  * @return {undefined}
  */
 function exitcharacterreferencevalue(
-  this: ast.Context,
-  token: parse.Token
+  this: Context,
+  token: Token
 ): undefined {
   const { characterReferenceType } = this.data
 
@@ -402,9 +368,9 @@ function exitcharacterreferencevalue(
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} tail
+   * @const {Node | undefined} tail
    */
-  const tail: ast.Node | undefined = this.stack.at(-1)
+  const tail: Node | undefined = this.stack.at(-1)
 
   ok(tail, 'expected `tail`')
   ok('value' in tail, 'expected `tail.value`')
@@ -416,16 +382,13 @@ function exitcharacterreferencevalue(
 /**
  * Exit fenced `code`.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exitcodefenced(this: ast.Context): undefined {
+function exitcodefenced(this: Context): undefined {
   /**
    * The node value.
    *
@@ -436,9 +399,9 @@ function exitcodefenced(this: ast.Context): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(node.type === 'code', 'expected code on stack')
@@ -452,16 +415,13 @@ function exitcodefenced(this: ast.Context): undefined {
 /**
  * Exit a fenced code fence.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exitcodefencedfence(this: ast.Context): undefined {
+function exitcodefencedfence(this: Context): undefined {
   if (!this.data.flowCodeInside) {
     this.buffer()
     this.data.flowCodeInside = true
@@ -473,16 +433,13 @@ function exitcodefencedfence(this: ast.Context): undefined {
 /**
  * Exit fenced code info.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exitcodefencedfenceinfo(this: ast.Context): undefined {
+function exitcodefencedfenceinfo(this: Context): undefined {
   /**
    * The language info to attach.
    *
@@ -493,9 +450,9 @@ function exitcodefencedfenceinfo(this: ast.Context): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(node.type === 'code', 'expected code on stack')
@@ -507,16 +464,13 @@ function exitcodefencedfenceinfo(this: ast.Context): undefined {
 /**
  * Exit fenced code metadata.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exitcodefencedfencemeta(this: ast.Context): undefined {
+function exitcodefencedfencemeta(this: Context): undefined {
   /**
    * The metadata to attach.
    *
@@ -527,9 +481,9 @@ function exitcodefencedfencemeta(this: ast.Context): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(node.type === 'code', 'expected code on stack')
@@ -541,16 +495,13 @@ function exitcodefencedfencemeta(this: ast.Context): undefined {
 /**
  * Exit indented code.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exitcodeindented(this: ast.Context): undefined {
+function exitcodeindented(this: Context): undefined {
   /**
    * The node value.
    *
@@ -561,30 +512,27 @@ function exitcodeindented(this: ast.Context): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(node.type === 'code', 'expected code on stack')
 
-  node.value = value.replace(/^(\r?\n|\r)|(\r?\n|\r)$/g, '')
+  node.value = value.replace(/(\r?\n|\r)$/g, '')
   return void node
 }
 
 /**
  * Exit code text.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exitcodetext(this: ast.Context): undefined {
+function exitcodetext(this: Context): undefined {
   /**
    * The node value.
    *
@@ -595,9 +543,9 @@ function exitcodetext(this: ast.Context): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(node.type === 'inlineCode', 'expected inline code on stack')
@@ -609,25 +557,22 @@ function exitcodetext(this: ast.Context): undefined {
 /**
  * Exit data.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
- * @see {@linkcode parse.Token}
+ * @see {@linkcode Context}
+ * @see {@linkcode Token}
  *
- * @type {Handle}
+ * @this {Context}
  *
- * @this {ast.Context}
- *
- * @param {parse.Token} token
- *  The corresponding token
+ * @param {Token} token
+ *  The event token
  * @return {undefined}
  */
-function exitdata(this: ast.Context, token: parse.Token): undefined {
+function exitdata(this: Context, token: Token): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} tail
+   * @const {Node | undefined} tail
    */
-  const tail: ast.Node | undefined = this.stack.pop()
+  const tail: Node | undefined = this.stack.pop()
 
   ok(tail, 'expected a `node` to be on the stack')
   ok('value' in tail, 'expected a `literal` to be on the stack')
@@ -642,18 +587,15 @@ function exitdata(this: ast.Context, token: parse.Token): undefined {
 /**
  * Exit a definition destination string.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exitdefinitiondestinationstring(this: ast.Context): undefined {
+function exitdefinitiondestinationstring(this: Context): undefined {
   /**
-   * The definition url.
+   * The definition URL.
    *
    * @const {string} url
    */
@@ -662,9 +604,9 @@ function exitdefinitiondestinationstring(this: ast.Context): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(node.type === 'definition', 'expected definition on stack')
@@ -676,21 +618,18 @@ function exitdefinitiondestinationstring(this: ast.Context): undefined {
 /**
  * Exit a definition label string.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
- * @see {@linkcode parse.Token}
+ * @see {@linkcode Context}
+ * @see {@linkcode Token}
  *
- * @type {Handle}
+ * @this {Context}
  *
- * @this {ast.Context}
- *
- * @param {parse.Token} token
- *  The corresponding token
+ * @param {Token} token
+ *  The event token
  * @return {undefined}
  */
 function exitdefinitionlabelstring(
-  this: ast.Context,
-  token: parse.Token
+  this: Context,
+  token: Token
 ): undefined {
   /**
    * The definition label.
@@ -702,9 +641,9 @@ function exitdefinitionlabelstring(
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(node.type === 'definition', 'expected definition on stack')
@@ -719,16 +658,13 @@ function exitdefinitionlabelstring(
 /**
  * Exit a definition title string.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exitdefinitiontitlestring(this: ast.Context): undefined {
+function exitdefinitiontitlestring(this: Context): undefined {
   /**
    * The definition title.
    *
@@ -739,9 +675,9 @@ function exitdefinitiontitlestring(this: ast.Context): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(node.type === 'definition', 'expected definition on stack')
@@ -753,32 +689,26 @@ function exitdefinitiontitlestring(this: ast.Context): undefined {
 /**
  * Exit a hard break.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exithardbreak(this: ast.Context): undefined {
+function exithardbreak(this: Context): undefined {
   return void (this.data.atHardBreak = true)
 }
 
 /**
  * Exit raw HTML.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exithtml(this: ast.Context): undefined {
+function exithtml(this: Context): undefined {
   /**
    * The node value.
    *
@@ -789,9 +719,9 @@ function exithtml(this: ast.Context): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(node.type === 'html', 'expected html on stack')
@@ -803,22 +733,19 @@ function exithtml(this: ast.Context): undefined {
 /**
  * Exit an image.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exitimage(this: ast.Context): undefined {
+function exitimage(this: Context): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(node.type === 'image', 'expected image on stack')
@@ -853,22 +780,19 @@ function exitimage(this: ast.Context): undefined {
 /**
  * Exit a label.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exitlabel(this: ast.Context): undefined {
+function exitlabel(this: Context): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} tail
+   * @const {Node | undefined} tail
    */
-  const tail: ast.Node | undefined = this.stack.at(-1)
+  const tail: Node | undefined = this.stack.at(-1)
 
   ok(tail, 'expected node on stack')
   ok(tail.type === 'fragment', 'expected fragment on stack')
@@ -883,9 +807,9 @@ function exitlabel(this: ast.Context): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(
@@ -908,19 +832,16 @@ function exitlabel(this: ast.Context): undefined {
 /**
  * Exit label text.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
- * @see {@linkcode parse.Token}
+ * @see {@linkcode Context}
+ * @see {@linkcode Token}
  *
- * @type {Handle}
+ * @this {Context}
  *
- * @this {ast.Context}
- *
- * @param {parse.Token} token
- *  The corresponding token
+ * @param {Token} token
+ *  The event token
  * @return {undefined}
  */
-function exitlabeltext(this: ast.Context, token: parse.Token): undefined {
+function exitlabeltext(this: Context, token: Token): undefined {
   /**
    * The label text.
    *
@@ -931,9 +852,9 @@ function exitlabeltext(this: ast.Context, token: parse.Token): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} ancestor
+   * @const {Node | undefined} ancestor
    */
-  const ancestor: ast.Node | undefined = this
+  const ancestor: Node | undefined = this
     .stack[this.stack.length - 2]
 
   ok(ancestor, 'expected ancestor on stack')
@@ -953,25 +874,22 @@ function exitlabeltext(this: ast.Context, token: parse.Token): undefined {
 /**
  * Exit a line ending.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
- * @see {@linkcode parse.Token}
+ * @see {@linkcode Context}
+ * @see {@linkcode Token}
  *
- * @type {Handle}
+ * @this {Context}
  *
- * @this {ast.Context}
- *
- * @param {parse.Token} token
- *  The corresponding token
+ * @param {Token} token
+ *  The event token
  * @return {undefined}
  */
-function exitlineending(this: ast.Context, token: parse.Token): undefined {
+function exitlineending(this: Context, token: Token): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected `node`')
 
@@ -982,9 +900,9 @@ function exitlineending(this: ast.Context, token: parse.Token): undefined {
     /**
      * The last child node.
      *
-     * @const {ast.Node} tail
+     * @const {Node} tail
      */
-    const tail: ast.Node = node.children[node.children.length - 1]!
+    const tail: Node = node.children[node.children.length - 1]!
 
     ok(tail, 'expected `tail`')
     ok(tail.position, 'expected tail to have a starting position')
@@ -1010,22 +928,19 @@ function exitlineending(this: ast.Context, token: parse.Token): undefined {
 /**
  * Exit a link.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exitlink(this: ast.Context): undefined {
+function exitlink(this: Context): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(node.type === 'link', 'expected link on stack')
@@ -1060,19 +975,19 @@ function exitlink(this: ast.Context): undefined {
 /**
  * Exit a reference string.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
- * @see {@linkcode parse.Token}
+ * @see {@linkcode Context}
+ * @see {@linkcode Token}
  *
- * @type {Handle}
+ * @this {Context}
  *
- * @this {ast.Context}
- *
- * @param {parse.Token} token
- *  The corresponding token
+ * @param {Token} token
+ *  The event token
  * @return {undefined}
  */
-function exitreferencestring(this: ast.Context, token: parse.Token): undefined {
+function exitreferencestring(
+  this: Context,
+  token: Token
+): undefined {
   /**
    * The reference string.
    *
@@ -1083,9 +998,9 @@ function exitreferencestring(this: ast.Context, token: parse.Token): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(
@@ -1107,32 +1022,26 @@ function exitreferencestring(this: ast.Context, token: parse.Token): undefined {
 /**
  * Exit a resource.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exitresource(this: ast.Context): undefined {
+function exitresource(this: Context): undefined {
   return void (this.data.inReference = undefined)
 }
 
 /**
  * Exit a resource destination string.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exitresourcedestinationstring(this: ast.Context): undefined {
+function exitresourcedestinationstring(this: Context): undefined {
   /**
    * The resource destination.
    *
@@ -1143,9 +1052,9 @@ function exitresourcedestinationstring(this: ast.Context): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(
@@ -1160,18 +1069,15 @@ function exitresourcedestinationstring(this: ast.Context): undefined {
 /**
  * Exit a resource title string.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exitresourcetitlestring(this: ast.Context): undefined {
+function exitresourcetitlestring(this: Context): undefined {
   /**
-   * The resource destination title.
+   * The resource title.
    *
    * @const {string} title
    */
@@ -1180,9 +1086,9 @@ function exitresourcetitlestring(this: ast.Context): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(
@@ -1197,44 +1103,38 @@ function exitresourcetitlestring(this: ast.Context): undefined {
 /**
  * Exit a setext heading.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exitsetextheading(this: ast.Context): undefined {
+function exitsetextheading(this: Context): undefined {
   return void (this.data.setextHeadingSlurpLineEnding = undefined)
 }
 
 /**
  * Exit a setext heading line sequence.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
- * @see {@linkcode parse.Token}
+ * @see {@linkcode Context}
+ * @see {@linkcode Token}
  *
- * @type {Handle}
+ * @this {Context}
  *
- * @this {ast.Context}
- *
- * @param {parse.Token} token
- *  The corresponding token
+ * @param {Token} token
+ *  The event token
  * @return {undefined}
  */
 function exitsetextheadinglinesequence(
-  this: ast.Context,
-  token: parse.Token
+  this: Context,
+  token: Token
 ): undefined {
   /**
    * The last node on the stack.
    *
-   * @const {ast.Node | undefined} node
+   * @const {Node | undefined} node
    */
-  const node: ast.Node | undefined = this.stack.at(-1)
+  const node: Node | undefined = this.stack.at(-1)
 
   ok(node, 'expected node on stack')
   ok(node.type === 'heading', 'expected heading on stack')
@@ -1249,15 +1149,13 @@ function exitsetextheadinglinesequence(
 /**
  * Exit setext heading text.
  *
- * @see {@linkcode Handle}
- * @see {@linkcode ast.Context}
+ * @see {@linkcode Context}
  *
- * @type {Handle}
- *
- * @this {ast.Context}
+ * @this {Context}
  *
  * @return {undefined}
  */
-function exitsetextheadingtext(this: ast.Context): undefined {
-  return void (this.data.setextHeadingSlurpLineEnding = true)
+function exitsetextheadingtext(this: Context): undefined {
+  this.data.setextHeadingSlurpLineEnding = true
+  return void this.data.setextHeadingSlurpLineEnding
 }

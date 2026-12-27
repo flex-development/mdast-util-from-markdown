@@ -3,18 +3,18 @@
  * @module mdast-util-from-markdown/types/Resume
  */
 
-import type { CompileContext } from '@flex-development/mdast-util-from-markdown'
+import type * as tree from '@flex-development/mark/tree'
 
 /**
  * Stop capturing output and serialize the captured node.
  *
- * @see {@linkcode CompileContext}
+ * @see {@linkcode tree.Context}
  *
- * @this {CompileContext}
+ * @this {tree.Context}
  *
  * @return {string}
  *  The serialized node
  */
-type Resume = (this: CompileContext) => string
+type Resume = (this: tree.Context) => string
 
 export type { Resume as default }
