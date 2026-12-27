@@ -105,7 +105,7 @@
     "postinstall": "[ -f ./.git ] && [ -f ./node_modules/.bin/husky ] && chmod +x .husky/_/* && husky || exit 0",
     "postpack": "toggle-scripts +postinstall && mv _CHANGELOG.md CHANGELOG.md",
     "postpublish": "toggle-scripts +prepack",
-    "prepack": "toggle-scripts -postinstall && yarn build && mv CHANGELOG.md _CHANGELOG.md",
+    "prepack": "{ [ \"${PREPACK_SKIP_BUILD:-0}\" = true ] || yarn build; } && toggle-scripts -postinstall && mv CHANGELOG.md _CHANGELOG.md",
     "prepublishOnly": "toggle-scripts -prepack",
     "release": "bash ./scripts/release.sh",
     "remark": "remark .",

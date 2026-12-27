@@ -3,11 +3,11 @@
     "editor.rulers": [
       {
         "color": "var(--vscode-editorRuler-foreground)",
-        "column": 100
+        "column": 110
       }
     ],
-    "editor.wordWrapColumn": 100,
-    "rewrap.wrappingColumn": 100
+    "editor.wordWrapColumn": 110,
+    "rewrap.wrappingColumn": 110
   },
   "[jest-snapshot]": {
     "editor.rulers": [
@@ -58,11 +58,11 @@
     "editor.rulers": [
       {
         "color": "var(--vscode-editorRuler-foreground)",
-        "column": 100
+        "column": 110
       }
     ],
-    "editor.wordWrapColumn": 100,
-    "rewrap.wrappingColumn": 100
+    "editor.wordWrapColumn": 110,
+    "rewrap.wrappingColumn": 110
   },
   "breadcrumbs.enabled": true,
   "cSpell.enabled": true,

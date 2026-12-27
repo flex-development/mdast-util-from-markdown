@@ -4,12 +4,12 @@
 ---
 codecov:
   notify:
-    after_n_builds: 6
+    after_n_builds: 4
     wait_for_ci: true
   require_ci_to_pass: true
 
 comment:
-  after_n_builds: 6
+  after_n_builds: 4
   behavior: default
   layout: header,diff,flags,tree,footer
   require_base: false
@@ -66,8 +66,6 @@ coverage:
         threshold: 0%
 
 flags:
-  bun-canary: {}
-  bun-latest: {}
   node26: {}
   node25: {}
   node24: {}
@@ -88,3 +86,4 @@ profiling:
     - src/compiler.mts
     - src/creators.mts
     - src/handles.mts
+    - src/preprocess.mts
