@@ -1,3 +1,80 @@
+## [3.0.0](https://github.com/flex-development/mdast-util-from-markdown/compare/2.0.0...3.0.0) (2026-12-27)
+
+### ⚠ BREAKING CHANGES
+
+- `mark` ecosystem update
+
+### :package: Build
+
+- [[`c23d3fe`](https://github.com/flex-development/mdast-util-from-markdown/commit/c23d3febe6232548e15d40d18c90b3e1984005a3)] **deps-dev:** bump @commitlint/cli from 21.2.3 to 21.2.4 in the commitlint group ([#255](https://github.com/flex-development/mdast-util-from-markdown/issues/255))
+- [[`9d63bd5`](https://github.com/flex-development/mdast-util-from-markdown/commit/9d63bd514ffa5c6e3098341d1bd735c1570cf9b7)] **deps-dev:** bump @tsconfig/strictest from 2.0.8 to 2.0.9 ([#295](https://github.com/flex-development/mdast-util-from-markdown/issues/295))
+- [[`481522f`](https://github.com/flex-development/mdast-util-from-markdown/commit/481522fb44616f1ed6b39899a3ff3685d34682ec)] **deps-dev:** bump cspell from 10.3.6 to 10.4.0 ([#250](https://github.com/flex-development/mdast-util-from-markdown/issues/250))
+- [[`7a5d692`](https://github.com/flex-development/mdast-util-from-markdown/commit/7a5d692d6951330ff05b64bb2d886b81cc5782cc)] **deps-dev:** bump cspell from 10.4.0 to 10.4.1 ([#283](https://github.com/flex-development/mdast-util-from-markdown/issues/283))
+- [[`e41d7a4`](https://github.com/flex-development/mdast-util-from-markdown/commit/e41d7a48e20938bc1d7b21b1cdc73c68265d3b03)] **deps-dev:** bump cspell from 10.4.1 to 10.5.0 ([#290](https://github.com/flex-development/mdast-util-from-markdown/issues/290))
+- [[`caa40ca`](https://github.com/flex-development/mdast-util-from-markdown/commit/caa40cac52fd63bbe4582d1a2935cd23cad9d6a3)] **deps-dev:** bump cspell from 10.5.0 to 10.5.2 ([#301](https://github.com/flex-development/mdast-util-from-markdown/issues/301))
+- [[`ebd822e`](https://github.com/flex-development/mdast-util-from-markdown/commit/ebd822efcb8605b0ab8873cd08d3efedc7ff56b5)] **deps-dev:** bump dprint from 0.62.0 to 0.63.0 ([#244](https://github.com/flex-development/mdast-util-from-markdown/issues/244))
+- [[`e4a497c`](https://github.com/flex-development/mdast-util-from-markdown/commit/e4a497c2fa06a0b8da182a7e11aec3c82a1b8cbc)] **deps-dev:** bump dprint from 0.63.0 to 0.64.2 ([#259](https://github.com/flex-development/mdast-util-from-markdown/issues/259))
+- [[`d48dc45`](https://github.com/flex-development/mdast-util-from-markdown/commit/d48dc45a69d6f1ebbce04de12d079083d5f039af)] **deps-dev:** bump dprint from 0.64.2 to 0.64.3 ([#264](https://github.com/flex-development/mdast-util-from-markdown/issues/264))
+- [[`cd23ce9`](https://github.com/flex-development/mdast-util-from-markdown/commit/cd23ce92322197153a560bd1f8a0c6edd257ecbb)] **deps-dev:** bump editorconfig from 3.0.2 to 4.0.1 ([#296](https://github.com/flex-development/mdast-util-from-markdown/issues/296))
+- [[`e342060`](https://github.com/flex-development/mdast-util-from-markdown/commit/e342060e21ee41a8f24acaa628b878ea8170a492)] **deps-dev:** bump editorconfig from 4.0.1 to 4.0.3 ([#311](https://github.com/flex-development/mdast-util-from-markdown/issues/311))
+- [[`1b82bc4`](https://github.com/flex-development/mdast-util-from-markdown/commit/1b82bc4fc6b2d4cbe8b1577e4c4314be266f5db0)] **deps-dev:** bump happy-dom from 20.14.6 to 21.0.1 ([#243](https://github.com/flex-development/mdast-util-from-markdown/issues/243))
+- [[`12a06a7`](https://github.com/flex-development/mdast-util-from-markdown/commit/12a06a7c402e0bee964cff3d6c4073852f3613e2)] **deps-dev:** bump happy-dom from 21.0.1 to 21.0.3 ([#252](https://github.com/flex-development/mdast-util-from-markdown/issues/252))
+- [[`442c30d`](https://github.com/flex-development/mdast-util-from-markdown/commit/442c30dfebcd0c122bcc8f3cece992d929bde63e)] **deps-dev:** bump happy-dom from 21.0.3 to 21.0.4 ([#261](https://github.com/flex-development/mdast-util-from-markdown/issues/261))
+- [[`c59cd05`](https://github.com/flex-development/mdast-util-from-markdown/commit/c59cd05acd8d694df93d125d028f95dd3b214e36)] **deps-dev:** bump hast-util-from-html from 2.0.3 to 2.1.0 ([#280](https://github.com/flex-development/mdast-util-from-markdown/issues/280))
+- [[`40ddbdd`](https://github.com/flex-development/mdast-util-from-markdown/commit/40ddbdddbc06aa66b7ee222eac92310974720005)] **deps-dev:** bump hast-util-to-html from 9.0.5 to 9.0.6 ([#267](https://github.com/flex-development/mdast-util-from-markdown/issues/267))
+- [[`f00f75d`](https://github.com/flex-development/mdast-util-from-markdown/commit/f00f75dc3b332bd741d260cb4c73dc00a064237f)] **deps-dev:** bump hast-util-to-html from 9.0.6 to 9.0.7 ([#305](https://github.com/flex-development/mdast-util-from-markdown/issues/305))
+- [[`a8a492a`](https://github.com/flex-development/mdast-util-from-markdown/commit/a8a492aefbc6120a5633677ba2cc13ed19bc112b)] **deps-dev:** bump mdast-util-to-hast from 13.2.1 to 13.2.2 ([#299](https://github.com/flex-development/mdast-util-from-markdown/issues/299))
+- [[`7f21015`](https://github.com/flex-development/mdast-util-from-markdown/commit/7f21015e6b996750dda2e807f866313108a5d8c7)] **deps-dev:** bump node-notifier from 11.0.0 to 12.0.0 ([#268](https://github.com/flex-development/mdast-util-from-markdown/issues/268))
+- [[`50cec1f`](https://github.com/flex-development/mdast-util-from-markdown/commit/50cec1f32f1d85bbdbcc27a72b584e97aafc714e)] **deps-dev:** bump rollup from 4.64.5 to 4.64.7 ([#251](https://github.com/flex-development/mdast-util-from-markdown/issues/251))
+- [[`5f394df`](https://github.com/flex-development/mdast-util-from-markdown/commit/5f394dfdf01fdec0771295ff9f51ec5a5a69ada6)] **deps-dev:** bump rollup from 4.64.7 to 4.64.9 ([#254](https://github.com/flex-development/mdast-util-from-markdown/issues/254))
+- [[`a827068`](https://github.com/flex-development/mdast-util-from-markdown/commit/a8270685dff3285d45aa5ddad62cc0d09ebdfe11)] **deps-dev:** bump rollup from 4.64.9 to 4.65.0 ([#260](https://github.com/flex-development/mdast-util-from-markdown/issues/260))
+- [[`0e0711f`](https://github.com/flex-development/mdast-util-from-markdown/commit/0e0711fcfd80ca95ac47d035a773a553ca0537f7)] **deps-dev:** bump rollup from 4.65.0 to 4.65.1 ([#265](https://github.com/flex-development/mdast-util-from-markdown/issues/265))
+- [[`b76c26b`](https://github.com/flex-development/mdast-util-from-markdown/commit/b76c26b7b7529b4b80881dd9ba343f131d54c4f8)] **deps-dev:** bump rollup from 4.65.1 to 4.66.0 ([#269](https://github.com/flex-development/mdast-util-from-markdown/issues/269))
+- [[`cb86824`](https://github.com/flex-development/mdast-util-from-markdown/commit/cb86824383e15b1087d783e15c6943833d7af10d)] **deps-dev:** bump rollup from 4.66.0 to 4.67.2 ([#271](https://github.com/flex-development/mdast-util-from-markdown/issues/271))
+- [[`f8650e5`](https://github.com/flex-development/mdast-util-from-markdown/commit/f8650e57c8d3542e3a1b481a345a011bae375b44)] **deps-dev:** bump rollup from 4.67.2 to 4.67.3 ([#273](https://github.com/flex-development/mdast-util-from-markdown/issues/273))
+- [[`8f93135`](https://github.com/flex-development/mdast-util-from-markdown/commit/8f931357fd0e053f96342bb8e159e9208bc36b52)] **deps-dev:** bump rollup from 4.67.3 to 4.67.4 ([#274](https://github.com/flex-development/mdast-util-from-markdown/issues/274))
+- [[`5604a99`](https://github.com/flex-development/mdast-util-from-markdown/commit/5604a99f2e880af0293366edcfa86b73d46c31ba)] **deps-dev:** bump rollup from 4.67.4 to 4.68.0 ([#281](https://github.com/flex-development/mdast-util-from-markdown/issues/281))
+- [[`96110d8`](https://github.com/flex-development/mdast-util-from-markdown/commit/96110d8167c736997bb01a3a00c32bc67e4d2af4)] **deps-dev:** bump rollup from 4.68.0 to 4.68.2 ([#287](https://github.com/flex-development/mdast-util-from-markdown/issues/287))
+- [[`8a7ef48`](https://github.com/flex-development/mdast-util-from-markdown/commit/8a7ef48c417663737ba7f838fee7f3e3f565c49f)] **deps-dev:** bump rollup from 4.68.2 to 4.68.3 ([#293](https://github.com/flex-development/mdast-util-from-markdown/issues/293))
+- [[`ff665f7`](https://github.com/flex-development/mdast-util-from-markdown/commit/ff665f7e637459c020736ece5a88bfff19d62280)] **deps-dev:** bump rollup from 4.68.3 to 4.68.8 ([#300](https://github.com/flex-development/mdast-util-from-markdown/issues/300))
+- [[`f7a52a3`](https://github.com/flex-development/mdast-util-from-markdown/commit/f7a52a389dfe35ba56b9efe216f5300833bc77ce)] **deps-dev:** bump the commitlint group across 1 directory with 2 updates ([#310](https://github.com/flex-development/mdast-util-from-markdown/issues/310))
+- [[`78c5761`](https://github.com/flex-development/mdast-util-from-markdown/commit/78c5761e793c8058617c6f19f8e9b1805d975a4c)] **deps-dev:** bump the vitest group across 1 directory with 3 updates ([#249](https://github.com/flex-development/mdast-util-from-markdown/issues/249))
+- [[`11c327b`](https://github.com/flex-development/mdast-util-from-markdown/commit/11c327b92f21d6bf728a546ccc0d7aeb90728bc5)] **deps-dev:** bump the vitest group across 1 directory with 3 updates ([#298](https://github.com/flex-development/mdast-util-from-markdown/issues/298))
+- [[`c6f652e`](https://github.com/flex-development/mdast-util-from-markdown/commit/c6f652e2e366909538b760015fa89034a48b3ee4)] **deps-dev:** bump the vitest group with 3 updates ([#247](https://github.com/flex-development/mdast-util-from-markdown/issues/247))
+- [[`da79261`](https://github.com/flex-development/mdast-util-from-markdown/commit/da79261915cfb68fd99f8c30f123fb0412a5bb2c)] **deps-dev:** bump the vitest group with 3 updates ([#275](https://github.com/flex-development/mdast-util-from-markdown/issues/275))
+- [[`b6e5177`](https://github.com/flex-development/mdast-util-from-markdown/commit/b6e5177e8e5ad98d94ae91f67d77fcf3767920ff)] **deps-dev:** bump the vitest group with 3 updates ([#302](https://github.com/flex-development/mdast-util-from-markdown/issues/302))
+- [[`f4f05b7`](https://github.com/flex-development/mdast-util-from-markdown/commit/f4f05b7e05637c36f0a158e29954e68e47c3abf8)] **deps-dev:** bump vite from 8.3.4 to 8.3.5 ([#258](https://github.com/flex-development/mdast-util-from-markdown/issues/258))
+- [[`4c037b0`](https://github.com/flex-development/mdast-util-from-markdown/commit/4c037b05be336cc14f4a6386276d406468f74d3a)] **deps-dev:** bump vite from 8.3.5 to 8.3.6 ([#278](https://github.com/flex-development/mdast-util-from-markdown/issues/278))
+- [[`4f8b5a8`](https://github.com/flex-development/mdast-util-from-markdown/commit/4f8b5a890fbd1982ad33de74b9c675c956cee21a)] **deps-dev:** bump vite from 8.3.6 to 8.3.8 ([#289](https://github.com/flex-development/mdast-util-from-markdown/issues/289))
+- [[`f533053`](https://github.com/flex-development/mdast-util-from-markdown/commit/f533053217a6ca25361f37bdf72f34786df7d329)] **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([#307](https://github.com/flex-development/mdast-util-from-markdown/issues/307))
+- [[`bfa3863`](https://github.com/flex-development/mdast-util-from-markdown/commit/bfa386335c71559feb7135e3a495b921abe5a7c6)] **deps:** bump es-toolkit from 1.52.0 to 1.54.0 ([#316](https://github.com/flex-development/mdast-util-from-markdown/issues/316))
+- [[`fa9c317`](https://github.com/flex-development/mdast-util-from-markdown/commit/fa9c31744122deed02b93e5266c175a634843c77)] **deps:** bump fast-uri from 3.1.8 to 3.1.9 ([#263](https://github.com/flex-development/mdast-util-from-markdown/issues/263))
+- [[`d368271`](https://github.com/flex-development/mdast-util-from-markdown/commit/d368271d5a73cad4cf7c17efcba74f6f1b10d58d)] **deps:** bump the mark group across 1 directory with 2 updates ([#266](https://github.com/flex-development/mdast-util-from-markdown/issues/266))
+- [[`5898332`](https://github.com/flex-development/mdast-util-from-markdown/commit/58983329552331e660514419d00c715719a6f62b)] **deps:** bump undici from 6.29.0 to 6.29.1 ([#262](https://github.com/flex-development/mdast-util-from-markdown/issues/262))
+- [[`83d60cf`](https://github.com/flex-development/mdast-util-from-markdown/commit/83d60cf5f2bd46cd0c06ad7dcae2f3baa7972dfb)] **deps:** bump undici from 8.11.2 to 8.14.0 ([#303](https://github.com/flex-development/mdast-util-from-markdown/issues/303))
+
+### :robot: Continuous Integration
+
+- [[`bd2742b`](https://github.com/flex-development/mdast-util-from-markdown/commit/bd2742bdf69d17afe7826b1ad837ad3dc28a6783)] **deps:** bump actions/add-to-project from 2.0.0 to 2.0.1 ([#276](https://github.com/flex-development/mdast-util-from-markdown/issues/276))
+- [[`ae379ce`](https://github.com/flex-development/mdast-util-from-markdown/commit/ae379ce0dd14afdb8df4f00f535476c6141d1e9c)] **deps:** bump actions/create-github-app-token from 3.2.0 to 3.3.0 ([#242](https://github.com/flex-development/mdast-util-from-markdown/issues/242))
+- [[`a4d2d3f`](https://github.com/flex-development/mdast-util-from-markdown/commit/a4d2d3fcc6225e49c0932327337a32172527c379)] **deps:** bump actions/create-github-app-token from 3.3.0 to 3.4.0 ([#297](https://github.com/flex-development/mdast-util-from-markdown/issues/297))
+- [[`185af9e`](https://github.com/flex-development/mdast-util-from-markdown/commit/185af9e76540fa1da954eff99dbd262b852fe7ee)] **deps:** bump actions/create-github-app-token from 3.4.0 to 3.5.0 ([#315](https://github.com/flex-development/mdast-util-from-markdown/issues/315))
+- [[`8e8e640`](https://github.com/flex-development/mdast-util-from-markdown/commit/8e8e64059dee28ccc7c145082eae226f6bff9356)] **deps:** bump actions/setup-node from 7.1.0 to 7.2.0 ([#309](https://github.com/flex-development/mdast-util-from-markdown/issues/309))
+- [[`5f824a8`](https://github.com/flex-development/mdast-util-from-markdown/commit/5f824a8e920722ec8016eb97373baa2de286d50d)] **deps:** bump crazy-max/ghaction-import-gpg from 7.0.0 to 7.1.0 ([#312](https://github.com/flex-development/mdast-util-from-markdown/issues/312))
+- [[`ffae59c`](https://github.com/flex-development/mdast-util-from-markdown/commit/ffae59cb920c143ad8868867f6778d5a593134fc)] **deps:** bump dprint/check from 2.5 to 2.6 ([#277](https://github.com/flex-development/mdast-util-from-markdown/issues/277))
+- [[`c674b15`](https://github.com/flex-development/mdast-util-from-markdown/commit/c674b1549a06fb360227a5975bc59942ba166700)] **deps:** bump dprint/check from 2.6 to 2.7 ([#308](https://github.com/flex-development/mdast-util-from-markdown/issues/308))
+- [[`9483e6f`](https://github.com/flex-development/mdast-util-from-markdown/commit/9483e6feb2dcbaeb0e2a9604640ebde2c74fc09b)] **deps:** bump streetsidesoftware/cspell-action from 9.1.0 to 9.2.0 ([#248](https://github.com/flex-development/mdast-util-from-markdown/issues/248))
+- [[`e83fc79`](https://github.com/flex-development/mdast-util-from-markdown/commit/e83fc79ba7488521232f741419ef8e05da3a4d93)] **deps:** bump streetsidesoftware/cspell-action from 9.2.0 to 9.3.0 ([#304](https://github.com/flex-development/mdast-util-from-markdown/issues/304))
+- [[`a4b12be`](https://github.com/flex-development/mdast-util-from-markdown/commit/a4b12bec93810170c7bdb0a5ec2000a0d61f1c7b)] **deps:** bump streetsidesoftware/cspell-action from 9.3.0 to 10.0.0 ([#314](https://github.com/flex-development/mdast-util-from-markdown/issues/314))
+- [[`3184afa`](https://github.com/flex-development/mdast-util-from-markdown/commit/3184afafd005dfb12370518ba2a6b6ddeebdf361)] **workflows:** [`release-chore`] allow version manifest in release chore commit
+- [[`99f47f0`](https://github.com/flex-development/mdast-util-from-markdown/commit/99f47f0f3df8d6406c6b62cad238bd339cf8719a)] **workflows:** [`release-chore`] use `fetch-depth: 2` for `preflight`
+- [[`6c0ed07`](https://github.com/flex-development/mdast-util-from-markdown/commit/6c0ed075bf33e55c9f6103794fe97cc17b33fb8e)] **workflows:** review
+- [[`2dd876b`](https://github.com/flex-development/mdast-util-from-markdown/commit/2dd876b341357750e9b4acd583822995b7c24a5e)] **workflows:** review release and publish workflows
+
+### :mechanical_arm: Refactors
+
+- [[`76df108`](https://github.com/flex-development/mdast-util-from-markdown/commit/76df1082363768e79270024c07700de51073863c)] `mark` ecosystem update
+
 ## [2.0.0](https://github.com/flex-development/mdast-util-from-markdown/compare/1.2.0...2.0.0) (2026-10-14)
 
 ### ⚠ BREAKING CHANGES
@@ -201,6 +278,7 @@
 ### :house_with_garden: Housekeeping
 
 - [[`d7c462c`](https://github.com/flex-development/mdast-util-from-markdown/commit/d7c462c623da49e224d2802f9ae57dd0564899e9)] initial commit
+
 
 
 
