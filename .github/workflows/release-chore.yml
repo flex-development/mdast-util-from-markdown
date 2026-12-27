@@ -55,7 +55,7 @@ jobs:
         name: Checkout ${{ github.ref_name }}
         uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 0
+          fetch-depth: 2
           persist-credentials: false
           ref: ${{ github.sha }}
       - id: diff-tree
